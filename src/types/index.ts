@@ -8,6 +8,7 @@ export type { TContainerBindingFunction } from './container-binding-function';
 export type { TDataGateFunction } from './data-gate-function';
 export type { DataProperties } from './generic/data-properties';
 export type { TNullable } from './generic/nullable';
+export type { Serialized } from './generic/serialized';
 export type { TJsonApiResponse } from './json-api-response';
 export type { TMapper } from './mapper';
 export type { TModelClass } from './model-class';
