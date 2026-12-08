@@ -1,9 +1,11 @@
 import type { DataProperties, ResponseModelInterface } from '../src/index';
 import { Model } from '../src/index';
+import Image from './Image';
 
 export default class NewsArticle extends Model {
     public id!: string;
     public title!: string;
+    public teaserImage!: Image | null;
 
     /**
      * @protected
@@ -18,6 +20,7 @@ export default class NewsArticle extends Model {
         return {
             id: response.get('id', ''),
             title: response.get('attributes.title', ''),
+            teaserImage: await response.hasOne('teaser_image', Image),
         };
     }
 }

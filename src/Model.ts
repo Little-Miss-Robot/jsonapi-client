@@ -1,6 +1,6 @@
 import type { QueryBuilderInterface } from './contracts/QueryBuilderInterface';
 import type { ResponseModelInterface } from './contracts/ResponseModelInterface';
-import type { DataProperties } from './types/generic/data-properties';
+import type { Serialized } from './types/generic/serialized';
 import type { TMapper } from './types/mapper';
 import query from './facades/query';
 
@@ -82,7 +82,7 @@ export default abstract class Model {
     /**
      *
      */
-    public serialize<T extends Model>(this: T): DataProperties<T> {
+    public serialize<T extends Model>(this: T): Serialized<T> {
         const data: Record<string, any> = {};
 
         for (const key of Object.keys(this)) {
@@ -102,6 +102,6 @@ export default abstract class Model {
             }
         }
 
-        return data as DataProperties<T>;
+        return data as Serialized<T>;
     }
 }
