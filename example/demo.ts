@@ -30,8 +30,16 @@ events().on('preFetch', () => {
 
 // const researchRecords = await ResearchRecord.query().all();
 // console.log(researchRecords.meta.original.facets);
-const newsArticles = await NewsArticle.query().paginate(1, 5).all();
-console.log(newsArticles);
+const firstNewsArticle = await NewsArticle.query().first();
+
+console.log(firstNewsArticle.teaserImage?.serialize());
+console.log(firstNewsArticle.serialize().teaserImage);
+
+const newsArticles = (await NewsArticle.query().paginate(1, 5).all()).serialize();
+
+newsArticles.forEach((newsArticle) => {
+    console.log(newsArticle.teaserImage);
+});
 
 // const response = await client().get(`api/webform/blabla`, {});
 // console.log(response);

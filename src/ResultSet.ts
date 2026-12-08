@@ -1,5 +1,5 @@
-import type { DataProperties } from './types/generic/data-properties';
 import type { TNullable } from './types/generic/nullable';
+import type { Serialized } from './types/generic/serialized';
 import type { TResultSetMeta } from './types/resultset-meta';
 import Model from './Model';
 
@@ -119,12 +119,12 @@ export default class ResultSet<T> implements Iterable<T> {
     /**
      * Serializes the items of the result set
      */
-    serialize(): Array<DataProperties<T>> {
+    serialize(): Array<Serialized<T>> {
         return this.items.map((item) => {
             if (item instanceof Model) {
                 return item.serialize();
             }
             return item;
-        }) as Array<DataProperties<T>>;
+        }) as Array<Serialized<T>>;
     }
 }
