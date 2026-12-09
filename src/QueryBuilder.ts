@@ -223,8 +223,8 @@ export default class QueryBuilder<T extends Model> implements QueryBuilderInterf
             throw new TypeError(`Operator ${operator} expects an array with exactly 2 items`);
         }
 
-        // Check for IN and NOT IN operators (which use an array to pass values)
-        if (operator === 'IN' || operator === 'NOT IN') {
+        // Check for IN, NOT IN, BETWEEN and NOT BETWEEN operators (which use an array to pass values)
+        if (operator === 'IN' || operator === 'NOT IN' || operator === 'BETWEEN' || operator === 'NOT BETWEEN') {
             // Is value already an array?
             if (Array.isArray(value)) {
                 // Pass it directly!
@@ -237,7 +237,7 @@ export default class QueryBuilder<T extends Model> implements QueryBuilderInterf
             return this;
         }
 
-        // If the value is passed is an array, but neither IN or NOT IN was used as operator
+        // If the value is passed is an array, but none of the array operators was used
         if (Array.isArray(value)) {
             // I guess we'll just join the values so it's a string
             this.param(`filter[${groupName}][condition][value]`, value.join(''));
