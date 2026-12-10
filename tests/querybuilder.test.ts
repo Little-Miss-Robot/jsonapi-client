@@ -83,6 +83,30 @@ it('where adds the appropriate params', () => {
     expect(queryBuilder.toString()).toBe('api/endpoint?filter%5Bg1%5D%5Bcondition%5D%5Bpath%5D=name&filter%5Bg1%5D%5Bcondition%5D%5Boperator%5D=%3D&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D=Rein');
 });
 
+it('whereIn passes the values as an array', () => {
+    const queryBuilder = makeQueryBuilder();
+    queryBuilder.whereIn('id', [1, 2, 3]);
+    expect(queryBuilder.toString()).toBe('api/endpoint?filter%5Bg1%5D%5Bcondition%5D%5Bpath%5D=id&filter%5Bg1%5D%5Bcondition%5D%5Boperator%5D=IN&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B1%5D=1&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B2%5D=2&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B3%5D=3');
+});
+
+it('where with BETWEEN passes both values as an array', () => {
+    const queryBuilder = makeQueryBuilder();
+    queryBuilder.where('price', 'BETWEEN', [1, 10]);
+    expect(queryBuilder.toString()).toBe('api/endpoint?filter%5Bg1%5D%5Bcondition%5D%5Bpath%5D=price&filter%5Bg1%5D%5Bcondition%5D%5Boperator%5D=BETWEEN&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B1%5D=1&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B2%5D=10');
+});
+
+it('where with NOT BETWEEN passes both values as an array', () => {
+    const queryBuilder = makeQueryBuilder();
+    queryBuilder.where('created', 'NOT BETWEEN', ['2024-01-01', '2024-12-31']);
+    expect(queryBuilder.toString()).toBe('api/endpoint?filter%5Bg1%5D%5Bcondition%5D%5Bpath%5D=created&filter%5Bg1%5D%5Bcondition%5D%5Boperator%5D=NOT+BETWEEN&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B1%5D=2024-01-01&filter%5Bg1%5D%5Bcondition%5D%5Bvalue%5D%5B2%5D=2024-12-31');
+});
+
+it('where with BETWEEN throws when not given exactly 2 values', () => {
+    expect(() => makeQueryBuilder().where('price', 'BETWEEN', 10)).toThrow(TypeError);
+    expect(() => makeQueryBuilder().where('price', 'BETWEEN', [1, 5, 10])).toThrow(TypeError);
+    expect(() => makeQueryBuilder().where('price', 'NOT BETWEEN', [1])).toThrow(TypeError);
+});
+
 it('includes adds the appropriate params', () => {
     const queryBuilder = makeQueryBuilder();
     queryBuilder.include(['testInclude1', 'testInclude2', 'testInclude3']);
