@@ -2,6 +2,7 @@ export { default as OAuth } from './auth/OAuth';
 export { default as AutoMapper } from './AutoMapper';
 export { default as Client } from './Client';
 export { Container } from './Container';
+export { default as auth } from './facades/auth';
 export { default as client } from './facades/client';
 export { default as config } from './facades/config';
 export { container } from './facades/container';
